@@ -46,11 +46,11 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth ->
                         auth
                                 .requestMatchers(
-                                        "/api/v1/cart/**",
-                                        "/api/v1/orders/**",
-                                        "/api/v1/user"
-                                ).authenticated()
-                                .anyRequest().permitAll()
+                                        "/api/v1/products",
+                                        "/api/v1/auth/login",
+                                        "/api/v1/user/register"
+                                ).permitAll()
+                                .anyRequest().authenticated()
                 )
                 .sessionManagement(session->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
