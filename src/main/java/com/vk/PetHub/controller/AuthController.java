@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -28,8 +29,13 @@ public class AuthController {
         Authentication authentication =
                 authManager.authenticate(new UsernamePasswordAuthenticationToken(credential.email(),credential.password()));
 
+        String role = authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .findFirst()
+                .orElse("").substring(5);
+
         String token = jwtService.generateToken(credential.email());
-        AuthResponse response = new AuthResponse(credential.email(), token);
+        AuthResponse response = new AuthResponse(credential.email(),role, token);
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
