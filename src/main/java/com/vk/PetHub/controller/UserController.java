@@ -26,10 +26,10 @@ public class UserController {
     }
 
     //TO BE REMOVED, jus to work with users
-    @GetMapping
-    public ResponseEntity<List<UserResponse>> getUsers(){
-        return new ResponseEntity<List<UserResponse>>(userService.getUsers(), HttpStatus.OK);
-    }
+//    @GetMapping
+//    public ResponseEntity<List<UserResponse>> getUsers(){
+//        return new ResponseEntity<List<UserResponse>>(userService.getUsers(), HttpStatus.OK);
+//    }
 
     @GetMapping("/profile")
     public ResponseEntity<UserResponse> getUserById(@AuthenticationPrincipal CustomUserDetails userDetails){

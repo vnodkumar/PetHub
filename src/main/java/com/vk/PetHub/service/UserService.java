@@ -28,26 +28,6 @@ public class UserService implements UserDetailsService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public List<UserResponse> getUsers(){
-        List<UserResponse> response = new ArrayList<>();
-        List<User> users = userRepo.findAll();
-
-        for(User user:users){
-            response.add(
-                    new UserResponse(
-                            user.getId(),
-                            user.getName(),
-                            user.getEmail(),
-                            user.getRole().name(),
-                            user.getPhone(),
-                            user.getAddress(),
-                            user.getCreatedAt()
-                    )
-            );
-        }
-        return response;
-    }
-
     public void createUser(UserCreateRequest request) {
 
 
