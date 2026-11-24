@@ -16,6 +16,13 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
+    //Invalid query parameters
+    @ExceptionHandler(InvalidRequestParameterException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidRequestParameter(InvalidRequestParameterException ex){
+        ErrorResponse response = new ErrorResponse(ex.getMessage(),HttpStatus.BAD_REQUEST.value());
+        return new ResponseEntity<>(response,HttpStatus.BAD_REQUEST);
+    }
+
     //No resource found
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ErrorResponse> handleNoResourceFound(NoResourceFoundException ex){
