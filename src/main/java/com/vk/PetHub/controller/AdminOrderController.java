@@ -2,6 +2,7 @@ package com.vk.PetHub.controller;
 
 import com.vk.PetHub.dto.AdminOrderResponse;
 import com.vk.PetHub.service.AdminOrderService;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -21,13 +22,17 @@ public class AdminOrderController {
     }
 
     //returns orders sorted with optional sortField (default orderDate) in sortDir
-    //can filter based on paymentStatus and orderStatus
+    //can apply filter to paymentStatus and orderStatus
     @GetMapping("/orders")
-    public ResponseEntity<List<AdminOrderResponse>> getOrders(
-            @RequestParam(required = false) String sortField, @RequestParam(required = false) String sortDir,
-            @RequestParam(required = false) String paymentStatus, @RequestParam(required = false) String orderStatus){
-
-        List<AdminOrderResponse> response = orderService.getOrders(sortField,sortDir,paymentStatus,orderStatus);
+    public ResponseEntity<Page<AdminOrderResponse>> getOrders(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) String sortField,
+            @RequestParam(required = false) String sortDir,
+            @RequestParam(required = false) String paymentStatus,
+            @RequestParam(required = false) String orderStatus
+    ){
+        Page<AdminOrderResponse> response = orderService.getOrders(page,size,sortField,sortDir,paymentStatus,orderStatus);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }
